@@ -1,0 +1,44 @@
+name: Build Windows EXE
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Unpack source bundle
+        shell: pwsh
+        run: |
+          $b64 = (Get-Content "bundle/src01.b64","bundle/src02.b64","bundle/src03.b64" -Raw) -join ""
+          [IO.File]::WriteAllBytes("src.zip", [Convert]::FromBase64String($b64))
+          Expand-Archive -Force -Path "src.zip" -DestinationPath "."
+          Get-Item "windows/runner/resources/app_icon.ico"
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.0'
+          channel: 'stable'
+          cache: true
+
+      - name: Enable Windows desktop
+        run: flutter config --enable-windows-desktop
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build Windows release
+        run: flutter build windows --release
+
+      - name: Upload FilmVault Windows build
+        uses: actions/upload-artifact@v4
+        with:
+          name: FilmVault-Windows
+          path: build/windows/x64/runner/Release
+          if-no-files-found: error
