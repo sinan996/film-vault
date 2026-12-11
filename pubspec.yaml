@@ -1,0 +1,41 @@
+name: film_vault
+description: "影视仓 — 跨平台影视聚合空壳应用（TVBox/CMS 协议、m3u8 去广告、手机/TV 双布局）"
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  http: ^1.2.2
+  xml: ">=6.0.0 <8.0.0"
+  html: ">=0.15.0 <1.0.0"
+  shared_preferences: ^2.3.2
+  # v18 G5 应用锁：PIN 只存盐 + SHA-256 哈希（见 core/app_lock.dart）。
+  crypto: ^3.0.0
+  path_provider: ^2.1.5
+  media_kit: ^1.1.11
+  media_kit_video: ^1.2.5
+  media_kit_libs_video: ^1.0.5
+  flutter_js: ^0.8.7
+  # web：断点续播在 Web 上直接对 <video> 元素 seek 用（web_video_seek.dart），
+  # media_kit 1.2.6 的 Web seek 会被 hls.js 丢掉，直接改 currentTime 才有效。
+  web: ^1.1.2
+  # v18 G1 Chromecast：cast 2.1.0 只取 Cast v2 协议核心（session/
+  # socket），发现自己按 bonsoir 7.x API 写——cast 自带的发现模块是
+  # bonsoir 3.x 写法，与解析到的 7.x 编不过（见 chromecast_io.dart）。
+  cast: ^2.1.0
+  bonsoir: ^7.0.0
+  speech_to_text: ^7.5.0
+  connectivity_plus: ^7.3.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
